@@ -194,7 +194,9 @@ h1 small{font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:0
   st.textContent='@media screen{'+hm+'}';
   const qm=qs?Math.max(14,Math.round(innerHeight+40-(qs.getBoundingClientRect().bottom+scrollY))):14;
   const dy=inkShift(h.querySelector('h1'),g.getBoundingClientRect().top+scrollY);
-  st.textContent='@media screen{'+hm+'header h1{position:relative;top:'+dy+'px}.card.qc>.ql{margin-top:'+qm+'px}}';
+  const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,rowH=Math.ceil(g.getBoundingClientRect().height);
+  const al=cols>1?'.grid{align-items:start}.grid>.card{min-height:'+rowH+'px}':'';
+  st.textContent='@media screen{'+hm+al+'header h1{position:relative;top:'+dy+'px}.card.qc>.ql{margin-top:'+qm+'px}}';
   ds.forEach((d,i)=>d.open=was[i]);
  }
  const layout=()=>{alignFirst();freeze()};
