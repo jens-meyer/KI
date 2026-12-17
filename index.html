@@ -180,7 +180,9 @@ h1{text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 22px #fff,0 0 40px #fff}
   const hm='header{margin-top:'+Math.floor(extra/2)+'px;margin-bottom:'+Math.ceil(extra/2)+'px}.card.qc{margin-top:32px}';
   st.textContent='@media screen{'+hm+'}';
   const qs=document.querySelector('.card.qc>summary'),qm=qs?Math.max(14,Math.round(innerHeight+40-(qs.getBoundingClientRect().bottom+scrollY))):14;
-  st.textContent='@media screen{'+hm+'.card.qc>.ql{margin-top:'+qm+'px}}';
+  const h1=h.querySelector('h1').getBoundingClientRect(),sg=document.querySelector('.segrow').getBoundingClientRect(),gt=g.getBoundingClientRect().top,narrow=matchMedia('(max-width:700px)').matches;
+  const dy=Math.max(0,Math.min(Math.round((gt+scrollY)*.1),Math.floor((narrow?sg.top:gt-16)-h1.bottom)));
+  st.textContent='@media screen{'+hm+'header h1{position:relative;top:'+dy+'px}.card.qc>.ql{margin-top:'+qm+'px}}';
   ds.forEach((d,i)=>d.open=was[i]);
  }
  const layout=()=>{alignFirst();freeze()};
