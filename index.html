@@ -170,6 +170,16 @@ h1 small{font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:0
   starts.forEach((e,i)=>{const base=parseFloat(getComputedStyle(e).marginTop)||0;e.style.marginTop=(base+max-tops[i])+'px'});
  }
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=document.documentElement.style;let tx=0,ty=0,cx=0,cy=0,run=false;function tick(){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;r.setProperty('--ry',cx.toFixed(3)+'deg');r.setProperty('--rx',cy.toFixed(3)+'deg');if(Math.abs(tx-cx)>.01||Math.abs(ty-cy)>.01)requestAnimationFrame(tick);else run=false}const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};addEventListener('mousemove',e=>{tx=(e.clientX/innerWidth-.5)*3;ty=0;go()});document.documentElement.addEventListener('mouseleave',()=>{tx=0;ty=0;go()})}
+ function inkShift(h1,gt){
+  // sichtbares Schriftbild der H1 (Versalhöhe Zeile 1 bis Unterkante Untertitel) mittig zwischen Seitenanfang und Kartenoberkante
+  const c=document.createElement('canvas').getContext('2d');
+  const ink=(el,txt)=>{const cs=getComputedStyle(el);c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;const m=c.measureText(txt),fa=m.fontBoundingBoxAscent,fd=m.fontBoundingBoxDescent,lh=parseFloat(cs.lineHeight)||(fa+fd),half=(lh-fa-fd)/2;return {top:half+fa-m.actualBoundingBoxAscent,bot:half+fa+m.actualBoundingBoxDescent,lh}};
+  const sm=h1.querySelector('small'),r=h1.getBoundingClientRect(),sr=sm?sm.getBoundingClientRect():r;
+  const first=h1.firstChild&&h1.firstChild.nodeType===3?h1.firstChild.textContent:'K';
+  const t=r.top+scrollY+ink(h1,first).top;
+  const b=sm?sr.top+scrollY+ink(sm,sm.textContent).bot:r.bottom+scrollY;
+  return Math.max(-(t-8),Math.round(gt/2-(t+b)/2));
+ }
  function freeze(){
   let st=document.getElementById('fz');if(!st){st=document.createElement('style');st.id='fz';document.head.appendChild(st)}
   const h=document.querySelector('header'),g=document.querySelector('.grid');if(!h||!g)return;
@@ -183,8 +193,7 @@ h1 small{font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:0
   hm+='.card.qc{margin-top:'+qt+'px}';
   st.textContent='@media screen{'+hm+'}';
   const qm=qs?Math.max(14,Math.round(innerHeight+40-(qs.getBoundingClientRect().bottom+scrollY))):14;
-  const h1=h.querySelector('h1').getBoundingClientRect(),sg=document.querySelector('.segrow').getBoundingClientRect(),gt=g.getBoundingClientRect().top,narrow=matchMedia('(max-width:700px)').matches;
-  const dy=Math.max(0,Math.min(Math.round((gt+scrollY)*.2),Math.floor((narrow?sg.top:gt-16)-h1.bottom)));
+  const dy=inkShift(h.querySelector('h1'),g.getBoundingClientRect().top+scrollY);
   st.textContent='@media screen{'+hm+'header h1{position:relative;top:'+dy+'px}.card.qc>.ql{margin-top:'+qm+'px}}';
   ds.forEach((d,i)=>d.open=was[i]);
  }
