@@ -104,9 +104,16 @@ p.sl{font-size:13px;letter-spacing:.01em;margin-top:20px;padding-bottom:4px}
 .lead{font-size:13px;letter-spacing:.01em;color:var(--g1);margin:20px 0 0;padding-bottom:4px;line-height:1.4}
 .qc{padding:11px 26px}
 body{background:linear-gradient(#e6eaed,#d6d8dc) fixed}
-body::before{content:"";position:fixed;inset:-80px;z-index:0;pointer-events:none;background:url(bg.jpg) center/cover no-repeat;transform:perspective(1200px) rotateY(var(--ry,0deg)) translateY(8vh) rotate(-6deg) scale(1.125);will-change:transform}
+body::before{content:"";position:fixed;inset:-80px;z-index:0;pointer-events:none;background:url(bg.jpg) center/cover no-repeat;transform:perspective(1200px) rotateY(var(--ry,0deg)) translateY(18vh) rotate(-6deg) scale(1.125);will-change:transform}
 @media print{body::before{display:none}}
-@media screen{.wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center}}
+@media screen{.wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start}
+ header{margin:auto 0;padding:clamp(12px,1.6vw,22px) 0}
+ .card.qc{margin-top:auto;padding:16px 0 0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:0}
+ .card.qc>summary{justify-content:flex-end;font-size:13px;color:var(--g1)}
+}
+.segrow{display:flex;justify-content:flex-end;margin:0 0 32px}
+@media(max-width:700px){.segrow{justify-content:center}}
+@media print{.segrow{display:none}}
 @media print{body{background:#fff}}
 h1{text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 22px #fff,0 0 40px #fff}
 .card{background:rgba(241,241,241,.62);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
@@ -119,8 +126,8 @@ h1{text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 22px #fff,0 0 40px #fff}
 <header>
  <span class="stand"></span>
  <h1>KI im Kleinbetrieb:<br>Effizienzgewinn oder Existenzrisiko?<small>Zeilen anklicken für Details</small></h1>
- <div class="seg" role="group" aria-label="Ansicht"><button type="button" aria-pressed="true" data-all="0">Kurz</button><button type="button" aria-pressed="false" data-all="1">Details</button></div>
 </header>
+<div class="segrow"><div class="seg" role="group" aria-label="Ansicht"><button type="button" aria-pressed="true" data-all="0">Kurz</button><button type="button" aria-pressed="false" data-all="1">Details</button></div></div>
 <div class="grid">
 <section class="card pos"><div class="ch"><h2>Chancen</h2></div>
 <p class="price"><span class="n">33<span class="pc">%</span></span><span class="u">nutzen KI</span></p>
