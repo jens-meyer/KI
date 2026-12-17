@@ -111,7 +111,6 @@ body::before{content:"";position:fixed;inset:-80px;z-index:0;pointer-events:none
  .card.qc{margin-top:auto;padding:16px 0 0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:0}
  .card.qc>summary{justify-content:flex-end;font-size:13px;color:var(--org)}
  .card.qc[open]{background:rgba(241,241,241,.62);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border-radius:20px;padding:16px 26px 20px}
- .grid:has(+.card.qc[open]){margin-bottom:32px}
 }
 h1{font-family:"DM Sans",Inter,system-ui,sans-serif;font-size:clamp(40px,3.6vw,52px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
 h1 small{font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:0;line-height:1.4}
@@ -171,7 +170,16 @@ h1{text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 22px #fff,0 0 40px #fff}
   starts.forEach((e,i)=>{const base=parseFloat(getComputedStyle(e).marginTop)||0;e.style.marginTop=(base+max-tops[i])+'px'});
  }
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=document.documentElement.style;let tx=0,ty=0,cx=0,cy=0,run=false;function tick(){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;r.setProperty('--ry',cx.toFixed(3)+'deg');r.setProperty('--rx',cy.toFixed(3)+'deg');if(Math.abs(tx-cx)>.01||Math.abs(ty-cy)>.01)requestAnimationFrame(tick);else run=false}const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};addEventListener('mousemove',e=>{tx=(e.clientX/innerWidth-.5)*3;ty=0;go()});document.documentElement.addEventListener('mouseleave',()=>{tx=0;ty=0;go()})}
- addEventListener('load',alignFirst);addEventListener('resize',alignFirst);document.fonts&&document.fonts.ready.then(alignFirst);alignFirst();
+ function freeze(){
+  let st=document.getElementById('fz');if(!st){st=document.createElement('style');st.id='fz';document.head.appendChild(st)}
+  const h=document.querySelector('header'),q=document.querySelector('.card.qc');if(!h||!q)return;
+  const ds=[...document.querySelectorAll('details')],was=ds.map(d=>d.open);ds.forEach(d=>d.open=false);st.textContent='';
+  const hs=getComputedStyle(h),mt=parseFloat(hs.marginTop)||0,mb=parseFloat(hs.marginBottom)||0,qm=Math.max(parseFloat(getComputedStyle(q).marginTop)||0,32);
+  st.textContent='@media screen{header{margin-top:'+mt+'px;margin-bottom:'+mb+'px}.card.qc{margin-top:'+qm+'px}}';
+  ds.forEach((d,i)=>d.open=was[i]);
+ }
+ const layout=()=>{alignFirst();freeze()};
+ addEventListener('load',layout);addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);layout();
 }
 </script>
 </body>
